@@ -17,7 +17,7 @@
     <link rel="icon" type="image/png" href="../app-icon.png">
     <!-- tokens.css 먼저 (Swift 정본에서 생성) → style.css 가 그 토큰을 참조 -->
     <link rel="stylesheet" href="../tokens.css">
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../style.css?v=2.3-v6b">
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap"
         rel="stylesheet">
@@ -58,14 +58,14 @@
         <div class="container">
             <div class="page-card">
                 <h1>개인정보처리방침</h1>
-                <p>최종 업데이트: 2026-07-30</p>
+                <p>최종 업데이트: 2026-09-13</p>
 
                 <h2>요약</h2>
                 <ul>
                     <li>Remin은 사진/동영상 분석을 위해 기기의 "사진" 접근 권한을 요청합니다.</li>
                     <li>클러스터링, 품질 평가, 검색 색인, AI 여행 스토리까지 모든 분석은 기기 안에서 수행됩니다. 사진과 동영상은 저희에게 전송되지 않습니다.</li>
                     <li>Remin은 광고/트래킹 SDK를 포함하지 않으며, 제3자에게 데이터를 판매하지 않습니다.</li>
-                    <li>외부로 요청을 보내는 기능은 단 하나이며, 그것도 사용자가 직접 입력한 주소로만 갑니다. <a href="#network">네트워크 사용</a>에서 설명합니다.</li>
+                    <li>Apple 지도 기능과 선택적인 장소 바로가기는 네트워크를 사용합니다. <a href="#network">네트워크 사용</a>에서 설명합니다.</li>
                 </ul>
 
                 <h2>접근하는 정보</h2>
@@ -87,8 +87,10 @@
                 </ul>
 
                 <h2 id="network">네트워크 사용</h2>
-                <p>Remin에는 자체 서버가 없습니다. 사진, 동영상, 위치, 음성 메모, 분석 결과는 어디로도 전송되지 않습니다.</p>
-                <p><strong>장소 바로가기(선택).</strong> 장소에 웹 페이지나 이미지 주소를 등록하면, iPhone이 그 주소를 HTTPS로 받아와 담긴 코드를 읽어 Apple Watch가 도착할 때 보여줄 수 있게 합니다. 요청은 사용자가 입력한 호스트로만 갑니다. 모든 웹 요청과 마찬가지로 그 사이트 운영자는 접속 IP와 요청 시각을 볼 수 있으며, 사진·위치·분석 결과에 관한 정보는 어떤 것도 포함되지 않습니다. Apple Watch 자체는 네트워크를 사용하지 않습니다 — 완성된 코드를 iPhone이 넘겨줍니다. 주소를 등록하지 않으면 Remin은 외부로 어떤 요청도 보내지 않습니다.</p>
+                <p>Remin에는 자체 서버가 없으며 사진, 동영상, 음성 녹음, 사진 분석 결과를 개발자에게 업로드하지 않습니다. 사진 분석은 기기 안에서 수행됩니다.</p>
+                <p><strong>Apple 지도.</strong> 지도 표시, 장소 검색, 좌표를 장소명으로 바꾸는 기능은 Apple 서비스를 사용합니다. 사진이나 북마크 위치의 장소명을 포함한 결과를 제공하기 위해 검색어, 좌표 또는 해당 지도 영역이 Apple에 전송될 수 있습니다.</p>
+                <p><strong>장소 바로가기(선택).</strong> HTTPS 웹 페이지나 이미지 주소를 등록하면 iPhone이 페이지를 열어 Watch에서 표시할 코드를 읽습니다. 페이지는 다른 호스트로 이동하거나 외부 리소스·스크립트를 불러올 수 있습니다. 해당 운영자는 접속 IP, 요청 시각, 등록한 URL에 포함된 정보를 받을 수 있습니다. Remin은 이 요청에 사진 보관함·위치·분석 결과를 첨부하지 않습니다. Watch는 WatchConnectivity로 iPhone에서 코드를 전달받으며 웹 페이지를 직접 요청하지 않습니다.</p>
+                <p>QR 보관함은 사용자가 선택한 사진에서만 기기 내 QR 검색을 실행합니다. 원본 사진은 변경하지 않으며, 원본 연결과 참고 이미지는 iPhone에 보관하고 Watch에는 보내지 않습니다. 사진이 iCloud에 있으면 PhotoKit이 Apple에서 내려받을 수 있습니다. 새 QR은 Watch 보관·장소 추천·도착 알림이 기본으로 꺼져 있으며, 위치 없이 보관하고 열 수 있습니다. 웹 코드 갱신은 QR 보관함을 열 때 확인합니다.</p>
                 <p>이와 별개로, iCloud 사진 보관함을 사용하는 경우 사진이 기기로 내려받아지는 과정은 iOS 시스템(Apple 서비스)이 관리하는 네트워크를 사용할 수 있습니다.</p>
 
                 <h2>추적</h2>

@@ -17,7 +17,7 @@
     <link rel="icon" type="image/png" href="app-icon.png">
     <!-- tokens.css 먼저 (Swift 정본에서 생성) → style.css 가 그 토큰을 참조 -->
     <link rel="stylesheet" href="tokens.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2.3-v6b">
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap"
         rel="stylesheet">
@@ -58,14 +58,14 @@
         <div class="container">
             <div class="page-card">
                 <h1>Privacy Policy</h1>
-                <p>Last updated: 2026-07-30</p>
+                <p>Last updated: 2026-09-13</p>
 
                 <h2>Summary</h2>
                 <ul>
                     <li>Remin requests access to your device's Photos to analyse your photos and videos.</li>
                     <li>All analysis — clustering, quality scoring, search indexing and AI-written travel stories — runs on your device. Your photos and videos are never uploaded to us.</li>
                     <li>Remin contains no advertising or tracking SDKs and sells no data to third parties.</li>
-                    <li>Exactly one optional feature makes an outbound network request, and only to an address you entered yourself. It is described under <a href="#network">Network Use</a>.</li>
+                    <li>Apple Maps features and optional place shortcuts use the network as described under <a href="#network">Network Use</a>.</li>
                 </ul>
 
                 <h2>Information We Access</h2>
@@ -87,8 +87,10 @@
                 </ul>
 
                 <h2 id="network">Network Use</h2>
-                <p>Remin has no server of its own. Your photos, videos, locations, voice memos and analysis results are never transmitted anywhere.</p>
-                <p><strong>Place shortcuts (optional).</strong> If you register a web page or image address for a place, your iPhone fetches that address over HTTPS to read the code contained in it, so that your Apple Watch can show it when you arrive. The request goes only to the host you typed in. As with any web request, that site's operator can see your IP address and the time of the request; nothing about your photos, your location or your analysis results is included. Apple Watch itself never uses the network — the iPhone passes it the finished code. If you register no address, Remin makes no outbound requests at all.</p>
+                <p>Remin has no server of its own and does not upload your photos, videos, voice recordings or photo analysis results to the developer. Photo analysis runs on your device.</p>
+                <p><strong>Apple Maps.</strong> Map display, place search and converting coordinates into place names use Apple services. Search text, coordinates or the relevant map area may be sent to Apple to provide these results, including place names for photo and bookmark locations.</p>
+                <p><strong>Place shortcuts (optional).</strong> If you register an HTTPS web page or image address, your iPhone loads it to read a code for your Watch. Pages may redirect or load resources and scripts from other hosts. Those operators can receive your IP address, request time and information in the URL you registered. Remin does not attach your photo library, location or analysis results to these requests. The Watch receives the resulting code from the iPhone through WatchConnectivity; it does not fetch the web page itself.</p>
+                <p>The QR Library scans only photos you select, on device. Original photos remain unchanged. Photo references and reference previews are kept on iPhone and are not sent to Watch. PhotoKit may download an iCloud photo from Apple. New codes have Watch storage, place suggestions, and arrival notifications turned off by default, and can be saved and opened without location access. Web code refreshes are checked when you open the QR Library.</p>
                 <p>Separately, if you use iCloud Photo Library, photos may be downloaded to your device over network connections managed by iOS itself (Apple services).</p>
 
                 <h2>Tracking</h2>

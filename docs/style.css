@@ -11,9 +11,9 @@
 
 :root {
     /* 야간 배경 — 사이트 전용. 앱은 시스템 배경(adaptiveBackground)을 쓴다. */
-    --site-bg-start: #0f0c29;
-    --site-bg-mid: #302b63;
-    --site-bg-end: #24243e;
+    --site-bg-start: #211b19;
+    --site-bg-mid: #49322c;
+    --site-bg-end: #292321;
 
     /* 텍스트 — 사이트는 다크 전용이라 고정색. 앱은 .label 동적 색. */
     --site-text-main: #ffffff;
@@ -27,7 +27,7 @@
     --site-glass-border: rgba(255, 255, 255, 0.1);
     --site-control-bg: rgba(255, 255, 255, 0.1);
     --site-control-bg-hover: rgba(255, 255, 255, 0.2);
-    --site-dropdown-bg: rgba(30, 30, 40, 0.95);
+    --site-dropdown-bg: rgba(41, 35, 33, 0.97);
     --site-scrollbar-thumb: rgba(255, 255, 255, 0.3);
 
     /* 섹션 스크림 — 섹션을 배경에서 분리하는 검정 오버레이 */
@@ -54,7 +54,6 @@
 
     /* 기기 목업 — 하드웨어 곡률/재질. 앱 radius·색 스케일과 무관. */
     --site-device-radius: 50px;
-    --site-device-notch-radius: 15px;
     --site-device-body: #000;
     --site-device-bezel: #333;
     --site-device-screen: #1c1c1e;
@@ -73,7 +72,7 @@
     --site-sh-thumb: 0 8px 24px rgba(0, 0, 0, 0.3);
 
     /* 폰트 — SF Pro Rounded 미배포로 앱과 다른 계열 (tokens.css 제외 목록 참조) */
-    --site-font-heading: 'Inter', sans-serif;
+    --site-font-heading: ui-rounded, -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif;
     --site-font-body: 'Noto Sans KR', sans-serif;
 }
 
@@ -210,8 +209,8 @@ html[lang="ja"] body {
     display: flex;
     align-items: center;
     position: relative;
-    padding-top: var(--site-section-y-sm);
-    /* navbar 높이 */
+    padding-top: calc(var(--site-section-y-sm) + var(--site-gap-lg));
+    /* Fixed navigation plus breathing room for localized headings. */
 }
 
 .hero-content {
@@ -275,19 +274,6 @@ html[lang="ja"] body {
     overflow: hidden;
 }
 
-.iphone-mockup .notch {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100px;
-    height: 25px;
-    background: var(--site-device-body);
-    border-bottom-left-radius: var(--site-device-notch-radius);
-    border-bottom-right-radius: var(--site-device-notch-radius);
-    z-index: 10;
-}
-
 .iphone-mockup .screen {
     width: 100%;
     height: 100%;
@@ -299,7 +285,7 @@ html[lang="ja"] body {
 .app-video {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     display: block;
 }
 
@@ -867,4 +853,32 @@ footer {
         padding: var(--s-sm) var(--s-md);
         font-size: var(--fs-caption-2);
     }
+}
+
+/* Release preview media: preserve device aspect ratio and readable notes. */
+.release-preview-note { font-size: .8rem; line-height: 1.5; padding: 1rem; }
+.release-ipad { padding-block: 3rem; text-align: center; }
+.release-ipad video { width: min(100%, 600px); height: auto; border-radius: 16px; margin-top: 1.5rem; }
+.release-watch { text-align: center; margin: 2rem auto; }
+.release-watch img { max-width: 208px; height: auto; border-radius: 16px; }
+.release-watch figcaption { margin-top: .75rem; }
+.release-notes { max-width: 900px; padding: 4rem 1.5rem; line-height: 1.8; }
+.release-notes li { margin-block: 1rem; }
+.release-notes nav { margin-top: 2rem; }
+
+.feature-symbol { font-size: var(--site-fs-hero-mobile); flex: 0 0 auto; }
+
+.generated-pair { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--site-gap-lg); }
+.generated-pair figure { margin: 0; flex: 0 1 340px; }
+
+/* Keep both output previews and map credits visible beneath the fixed header. */
+#generated-video { scroll-margin-top: 7rem; }
+.generated-pair video { width: 100%; height: min(56vh, 600px); object-fit: contain; background: #111; }
+
+/* Live playback and exported video are separate product experiences. */
+.experience-note { max-width: 42rem; margin: 1rem 0 1.5rem; color: var(--site-text-muted); line-height: 1.75; }
+@media (max-width: 900px) { .experience-note { margin-inline: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

@@ -33,7 +33,7 @@
     <script>document.documentElement.classList.add('js')</script>
     <!-- tokens.css 먼저 (Swift 정본에서 생성) → style.css 가 그 토큰을 참조 -->
     <link rel="stylesheet" href="tokens.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2.3-v6b">
 
     <!-- Fonts -->
     <link
@@ -81,10 +81,7 @@
                         style="width: 52px; height: 52px; border-radius: 12px; vertical-align: bottom; margin-right: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
                     Your Journey,<br>Beautifully Organized
                 </h1>
-                <p class="subtitle">
-                    Just your photos are enough.<br>
-                    We trace your journey through time and place.
-                </p>
+                <p class="experience-note">Explore your stops on a 3D map and rediscover the photos you took there. Create a separate video that brings your photos and maps together.</p>
                 <div class="cta-group" id="download">
                     <a href="https://apps.apple.com/app/id6755936363" class="app-store-btn"
                         aria-label="Download on App Store">
@@ -95,47 +92,44 @@
                         Download on App Store
                     </a>
                 </div>
+                <p class="release-preview-note">These demo screens show the upcoming 2.3 update. Availability follows App Store review.</p>
             </div>
             <div class="hero-image">
                 <div class="iphone-mockup">
-                    <div class="notch"></div>
                     <div class="screen">
-                        <video autoplay loop muted playsinline class="app-video">
-                            <source src="videos/app-preview-en.mp4" type="video/mp4">
+                        <video controls loop muted playsinline preload="metadata" poster="screenshots/release-2.3/en/iphone-birdview.webp" class="app-video">
+                            <source src="videos/release-2.3-en-iphone.mp4?v=6" type="video/mp4">
                         </video>
                     </div>
                 </div>
             </div>
         </div>
+
     </header>
 
-    <!-- What's New in 2.2 -->
+    <!-- Release candidate preview: not yet released -->
     <section id="whats-new" class="whats-new">
         <div class="container">
             <div class="section-header">
-                <span class="version-badge">v2.2</span>
-                <h2>What's New</h2>
+                <span class="version-badge">2.3 · In preparation</span>
+                <h2>A preview of the next update</h2><p>These demo screens show the upcoming 2.3 update. Availability follows App Store review. <a href="releases.html">Read the update notes</a></p>
             </div>
             <div class="new-features">
                 <div class="new-feature-item">
                     <div class="feature-icon">⌚️</div>
-                    <h3>On Your Wrist</h3>
-                    <p>Keep a moment, leave a voice memo, and open a place shortcut straight from Apple Watch.</p>
+                    <h3>QR, kept separately</h3><p>Find QR codes in photos you select, review them, and save them in a separate library.</p>
                 </div>
                 <div class="new-feature-item">
                     <div class="feature-icon">✨</div>
-                    <h3>AI Travel Stories</h3>
-                    <p>On-device AI drafts the story of each leg of your trip from its photos, places and times.</p>
+                    <h3>Your words and memories</h3><p>Add your own captions; supported devices can suggest text grounded in photo metadata.</p>
                 </div>
                 <div class="new-feature-item">
                     <div class="feature-icon">🔍</div>
-                    <h3>Sharper Search</h3>
-                    <p>Semantic tags make natural-language queries like “alley”, “sunset” or “market” land where you meant.</p>
+                    <h3>Choose your best moments</h3><p>Review similar shots and adjust which moments you keep.</p>
                 </div>
                 <div class="new-feature-item">
                     <div class="feature-icon">⚡️</div>
-                    <h3>Faster Analysis</h3>
-                    <p>Large libraries stay smooth, and cold-run analysis is about 15% quicker in our own tests.</p>
+                    <h3>Continue with confidence</h3><p>Improved analysis recovery, saved-data recovery and Watch voice memo delivery.</p>
                 </div>
             </div>
         </div>
@@ -147,14 +141,9 @@
             <div class="section-header">
                 <h2>Preview Remin</h2>
             </div>
-            <div class="screenshot-grid">
-                <img src="screenshots/en/iphone-1.jpg" alt="Activity List" loading="lazy">
-                <img src="screenshots/en/iphone-2.jpg" alt="Cinematic Flight" loading="lazy">
-                <img src="screenshots/en/iphone-3.jpg" alt="Map View" loading="lazy">
-                <img src="screenshots/en/iphone-4.jpg" alt="Content Creation" loading="lazy">
-                <img src="screenshots/en/iphone-5.jpg" alt="Search" loading="lazy">
-                <img src="screenshots/en/iphone-6.jpg" alt="Privacy" loading="lazy">
-            </div>
+            <div class="screenshot-grid"><img src="screenshots/release-2.3/en/iphone-activities.webp" alt="Journeys by place" loading="lazy" width="1206" height="2622">
+<img src="screenshots/release-2.3/en/iphone-photobook.webp" alt="Selected photos" loading="lazy" width="1206" height="2622">
+<img src="screenshots/release-2.3/en/iphone-story.webp" alt="Your travel story" loading="lazy" width="1206" height="2622"></div>
         </div>
     </section>
 
@@ -165,15 +154,15 @@
                 <h2>Bigger on iPad</h2>
                 <p class="section-subtitle">Experience your travel moments on a larger canvas</p>
             </div>
-            <div class="ipad-gallery">
-                <img src="screenshots/en/ipad-2.jpg" alt="iPad - Activity List" loading="lazy">
-                <img src="screenshots/en/ipad-3.jpg" alt="iPad - Map View" loading="lazy">
-                <img src="screenshots/en/ipad-7.jpg" alt="iPad - Discovery" loading="lazy">
-            </div>
+            <div class="ipad-gallery"><img src="screenshots/release-2.3/en/ipad-activities.webp" alt="Journeys by place" loading="lazy" width="2064" height="2752">
+<img src="screenshots/release-2.3/en/ipad-photobook.webp" alt="Selected photos" loading="lazy" width="2064" height="2752">
+<img src="screenshots/release-2.3/en/ipad-story.webp" alt="Your travel story" loading="lazy" width="2064" height="2752"></div>
         </div>
     </section>
 
+<section class="container release-ipad"><h2>Relive your journey on iPad</h2><video controls playsinline preload="none" poster="screenshots/release-2.3/en/ipad-birdview.webp" width="600" height="800"><source src="videos/release-2.3-en-ipad.mp4?v=6" type="video/mp4"></video></section>
     <!-- Apple Watch -->
+<section id="generated-video" class="release-ipad"><div class="container"><h2>Follow your photos back through the journey</h2><p>Move to the next recorded location, then enjoy the photos taken there. These continuous excerpts come from the app’s actual output at its original speed. Map lines connect photo locations and may differ from the route traveled.</p><div class="generated-pair"><figure><figcaption>iPhone</figcaption><video controls muted playsinline preload="metadata"><source src="videos/release-2.3-en-iphone-result.mp4" type="video/mp4"></video></figure><figure><figcaption>iPad</figcaption><video controls muted playsinline preload="metadata"><source src="videos/release-2.3-en-ipad-result.mp4" type="video/mp4"></video></figure></div></div></section>
     <section id="watch" class="watch-showcase">
         <div class="container">
             <div class="section-header">
@@ -199,12 +188,12 @@
                     <div class="feature-icon">📍</div>
                     <div class="feature-info">
                         <h3>Place Shortcuts</h3>
-                        <p>Register a place and the QR you need there — a transit pass, a coupon, a member code — and your watch has it ready when you arrive.</p>
+                        <p>Keep selected QR codes on Apple Watch. New codes stay on iPhone until you choose Watch storage. Location and arrival alerts are optional.</p>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    <figure class="release-watch"><img src="screenshots/release-2.3/en/watch-qr.webp" alt="Demo QR on Apple Watch" width="208" height="248" loading="lazy"><figcaption>Demo QR on Apple Watch</figcaption></figure></section>
 
     <!-- Features Section -->
     <section id="features" class="features-combined">
@@ -214,28 +203,28 @@
             </div>
             <div class="feature-grid">
                 <div class="feature-card">
-                    <img src="screenshots/en/iphone-1.jpg" alt="Activity List" loading="lazy">
+                    <span class="feature-symbol" aria-hidden="true">✨</span>
                     <div class="feature-info">
                         <h3>4-Step Smart Clustering</h3>
                         <p>Time, GPS, visual similarity, and quality. Four criteria to automatically select the best shots.</p>
                     </div>
                 </div>
                 <div class="feature-card">
-                    <img src="screenshots/en/iphone-3.jpg" alt="Map View" loading="lazy">
+                    <span class="feature-symbol" aria-hidden="true">🗺️</span>
                     <div class="feature-info">
                         <h3>Journey on Map</h3>
                         <p>Unfold your travel routes and memories on an interactive map.</p>
                     </div>
                 </div>
                 <div class="feature-card">
-                    <img src="screenshots/en/iphone-2.jpg" alt="Video Generation" loading="lazy">
+                    <span class="feature-symbol" aria-hidden="true">🎞️</span>
                     <div class="feature-info">
                         <h3>Video Generation</h3>
                         <p>Automatically create cinematic videos from your travel photos.</p>
                     </div>
                 </div>
                 <div class="feature-card">
-                    <img src="screenshots/en/iphone-7.jpg" alt="On This Day" loading="lazy">
+                    <span class="feature-symbol" aria-hidden="true">📅</span>
                     <div class="feature-info">
                         <h3>On This Day</h3>
                         <p>Browse photos by date on a calendar and look back at what you were doing a year ago.</p>
@@ -273,7 +262,7 @@
                 </div>
             </div>
             <div class="how-it-works-details">
-                <p>iPhone & iPad (Mac compatible) | On-device processing</p>
+                <p>iPhone and iPad. Compatible Apple silicon Macs use the iPhone/iPad app; there is no separate native macOS version. Availability depends on the Mac App Store listing.</p>
             </div>
         </div>
     </section>

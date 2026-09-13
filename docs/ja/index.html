@@ -33,7 +33,7 @@
     <script>document.documentElement.classList.add('js')</script>
     <!-- tokens.css 먼저 (Swift 정본에서 생성) → style.css 가 그 토큰을 참조 -->
     <link rel="stylesheet" href="../tokens.css">
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../style.css?v=2.3-v6b">
 
     <!-- Fonts -->
     <link
@@ -81,10 +81,7 @@
                         style="width: 52px; height: 52px; border-radius: 12px; vertical-align: bottom; margin-right: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
                     整理不要で完成する<br>旅の記録
                 </h1>
-                <p class="subtitle">
-                    写真さえあれば十分です。<br>
-                    時間と場所の流れであなたの旅を描き直します。
-                </p>
+                <p class="experience-note">3D地図で訪れた場所を巡り、その場所の写真を振り返りましょう。写真と地図をつないだ動画も別途作成できます。</p>
                 <div class="cta-group" id="download">
                     <a href="https://apps.apple.com/app/id6755936363" class="app-store-btn"
                         aria-label="App Storeでダウンロード">
@@ -95,47 +92,44 @@
                         App Storeでダウンロード
                     </a>
                 </div>
+                <p class="release-preview-note">サンプル画面は準備中の2.3アップデートを紹介しています。提供はApp Storeの審査後となります。</p>
             </div>
             <div class="hero-image">
                 <div class="iphone-mockup">
-                    <div class="notch"></div>
                     <div class="screen">
-                        <video autoplay loop muted playsinline class="app-video">
-                            <source src="../videos/app-preview-jp.mp4" type="video/mp4">
+                        <video controls loop muted playsinline preload="metadata" poster="../screenshots/release-2.3/ja/iphone-birdview.webp" class="app-video">
+                            <source src="../videos/release-2.3-ja-iphone.mp4?v=6" type="video/mp4">
                         </video>
                     </div>
                 </div>
             </div>
         </div>
+
     </header>
 
     <!-- 2.2 の新機能 -->
     <section id="whats-new" class="whats-new">
         <div class="container">
             <div class="section-header">
-                <span class="version-badge">v2.2</span>
-                <h2>新機能</h2>
+                <span class="version-badge">2.3 · 準備中</span>
+                <h2>次のアップデートをプレビュー</h2><p>サンプル画面は準備中の2.3アップデートを紹介しています。提供はApp Storeの審査後となります。 <a href="releases.html">アップデート内容を見る</a></p>
             </div>
             <div class="new-features">
                 <div class="new-feature-item">
                     <div class="feature-icon">⌚️</div>
-                    <h3>手首からすぐに</h3>
-                    <p>思い出の保存、ボイスメモ、場所のショートカットをApple Watchから使えます。</p>
+                    <h3>QRは専用の保管場所へ</h3><p>自分で選んだ写真からQRコードを探し、確認して保存します。</p>
                 </div>
                 <div class="new-feature-item">
                     <div class="feature-icon">✨</div>
-                    <h3>AIの旅ストーリー</h3>
-                    <p>写真・場所・時間をもとに、デバイス内のAIが旅の物語を提案します。</p>
+                    <h3>自分の言葉で残す思い出</h3><p>キャプションを自分で書き、対応端末では写真メタデータに基づく文章の提案を受けられます。</p>
                 </div>
                 <div class="new-feature-item">
                     <div class="feature-icon">🔍</div>
-                    <h3>さらに正確な検索</h3>
-                    <p>「路地」「夕暮れ」「市場」のような自然な言葉を、意味タグで理解します。</p>
+                    <h3>残したい瞬間を選ぶ</h3><p>似た写真を比較して、残したい写真を調整できます。</p>
                 </div>
                 <div class="new-feature-item">
                     <div class="feature-icon">⚡️</div>
-                    <h3>分析が高速化</h3>
-                    <p>大量のライブラリでも滑らかに。初回分析の時間を自社計測で約15%短縮しました。</p>
+                    <h3>安心して、続きを</h3><p>解析の再開、保存データの復旧、Watch音声メモの転送を改善しました。</p>
                 </div>
             </div>
         </div>
@@ -147,14 +141,9 @@
             <div class="section-header">
                 <h2>Reminプレビュー</h2>
             </div>
-            <div class="screenshot-grid">
-                <img src="../screenshots/jp/iphone-1.jpg" alt="アクティビティ一覧" loading="lazy">
-                <img src="../screenshots/jp/iphone-2.jpg" alt="シネマティックフライト" loading="lazy">
-                <img src="../screenshots/jp/iphone-3.jpg" alt="マップビュー" loading="lazy">
-                <img src="../screenshots/jp/iphone-4.jpg" alt="コンテンツ作成" loading="lazy">
-                <img src="../screenshots/jp/iphone-5.jpg" alt="検索" loading="lazy">
-                <img src="../screenshots/jp/iphone-6.jpg" alt="プライバシー" loading="lazy">
-            </div>
+            <div class="screenshot-grid"><img src="../screenshots/release-2.3/ja/iphone-activities.webp" alt="場所でたどる旅" loading="lazy" width="1206" height="2622">
+<img src="../screenshots/release-2.3/ja/iphone-photobook.webp" alt="選んだ写真を一覧に" loading="lazy" width="1206" height="2622">
+<img src="../screenshots/release-2.3/ja/iphone-story.webp" alt="自分の旅行記" loading="lazy" width="1206" height="2622"></div>
         </div>
     </section>
 
@@ -165,15 +154,15 @@
                 <h2>iPadでもっと広く</h2>
                 <p class="section-subtitle">大画面で旅の瞬間をより深く楽しめます</p>
             </div>
-            <div class="ipad-gallery">
-                <img src="../screenshots/jp/ipad-2.jpg" alt="iPad - アクティビティ一覧" loading="lazy">
-                <img src="../screenshots/jp/ipad-3.jpg" alt="iPad - マップビュー" loading="lazy">
-                <img src="../screenshots/jp/ipad-7.jpg" alt="iPad - ディスカバリー" loading="lazy">
-            </div>
+            <div class="ipad-gallery"><img src="../screenshots/release-2.3/ja/ipad-activities.webp" alt="場所でたどる旅" loading="lazy" width="2064" height="2752">
+<img src="../screenshots/release-2.3/ja/ipad-photobook.webp" alt="選んだ写真を一覧に" loading="lazy" width="2064" height="2752">
+<img src="../screenshots/release-2.3/ja/ipad-story.webp" alt="自分の旅行記" loading="lazy" width="2064" height="2752"></div>
         </div>
     </section>
 
+<section class="container release-ipad"><h2>iPadで旅をもう一度</h2><video controls playsinline preload="none" poster="../screenshots/release-2.3/ja/ipad-birdview.webp" width="600" height="800"><source src="../videos/release-2.3-ja-ipad.mp4?v=6" type="video/mp4"></video></section>
     <!-- Apple Watch -->
+<section id="generated-video" class="release-ipad"><div class="container"><h2>写真をたどり、もう一度あの旅へ</h2><p>地図で次の撮影場所へ移動し、そこで撮った写真を楽しめます。アプリが実際に生成した連続場面を元の速度で紹介しています。地図の線は撮影場所を結び、実際の移動経路とは異なる場合があります。</p><div class="generated-pair"><figure><figcaption>iPhone</figcaption><video controls muted playsinline preload="metadata"><source src="../videos/release-2.3-ja-iphone-result.mp4" type="video/mp4"></video></figure><figure><figcaption>iPad</figcaption><video controls muted playsinline preload="metadata"><source src="../videos/release-2.3-ja-ipad-result.mp4" type="video/mp4"></video></figure></div></div></section>
     <section id="watch" class="watch-showcase">
         <div class="container">
             <div class="section-header">
@@ -199,12 +188,12 @@
                     <div class="feature-icon">📍</div>
                     <div class="feature-info">
                         <h3>場所のショートカット</h3>
-                        <p>場所とそこで必要なQR（交通パス、クーポン、会員コード）を登録しておけば、到着時にウォッチが表示します。</p>
+                        <p>選んだQRコードをApple Watchに保存できます。新しいコードは初期設定ではiPhoneだけに保存され、位置情報と到着通知は任意です。</p>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    <figure class="release-watch"><img src="../screenshots/release-2.3/ja/watch-qr.webp" alt="Apple WatchのサンプルQR" width="208" height="248" loading="lazy"><figcaption>Apple WatchのサンプルQR</figcaption></figure></section>
 
     <!-- Features Section -->
     <section id="features" class="features-combined">
@@ -214,28 +203,28 @@
             </div>
             <div class="feature-grid">
                 <div class="feature-card">
-                    <img src="../screenshots/jp/iphone-1.jpg" alt="アクティビティ一覧" loading="lazy">
+                    <span class="feature-symbol" aria-hidden="true">✨</span>
                     <div class="feature-info">
                         <h3>4段階スマート<wbr>クラスタリング</h3>
                         <p>時間→GPS→視覚的類似度→品質。<br>4つの基準でベストショットを自動選別。</p>
                     </div>
                 </div>
                 <div class="feature-card">
-                    <img src="../screenshots/jp/iphone-3.jpg" alt="マップビュー" loading="lazy">
+                    <span class="feature-symbol" aria-hidden="true">🗺️</span>
                     <div class="feature-info">
                         <h3>地図上の旅路</h3>
                         <p>移動ルートと共に<br>その場所での思い出を地図上に展開。</p>
                     </div>
                 </div>
                 <div class="feature-card">
-                    <img src="../screenshots/jp/iphone-2.jpg" alt="動画生成" loading="lazy">
+                    <span class="feature-symbol" aria-hidden="true">🎞️</span>
                     <div class="feature-info">
                         <h3>動画生成</h3>
                         <p>旅行写真から<br>シネマティック動画を自動生成。</p>
                     </div>
                 </div>
                 <div class="feature-card">
-                    <img src="../screenshots/jp/iphone-7.jpg" alt="この日の思い出" loading="lazy">
+                    <span class="feature-symbol" aria-hidden="true">📅</span>
                     <div class="feature-info">
                         <h3>この日の思い出</h3>
                         <p>カレンダーで日付ごとの写真を閲覧し、<br>1年前の同じ日を振り返ります。</p>
@@ -273,7 +262,7 @@
                 </div>
             </div>
             <div class="how-it-works-details">
-                <p>iPhone・iPad対応（Mac互換）・オンデバイス処理</p>
+                <p>iPhoneとiPadに対応。互換性のあるAppleシリコン搭載MacではiPhone・iPadアプリとして動作し、独立したmacOS版ではありません。提供状況はMac App Storeでご確認ください。</p>
             </div>
         </div>
     </section>
