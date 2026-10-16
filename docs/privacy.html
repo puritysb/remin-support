@@ -58,7 +58,7 @@
         <div class="container">
             <div class="page-card">
                 <h1>Privacy Policy</h1>
-                <p>Last updated: 2026-09-13</p>
+                <p>Last updated: 2026-10-08</p>
 
                 <h2>Summary</h2>
                 <ul>
@@ -86,11 +86,21 @@
                     <li>Voice memos are recorded and kept on your device. Remin does not transcribe them — the note shown beside a memo is text you type yourself.</li>
                 </ul>
 
+                <p>On supported iOS 27 devices, optional video editing suggestions analyze locally available photo thumbnails with an on-device model. Music pacing suggestions analyze your selected local audio file on the device. These actions do not upload photos or audio or modify originals.</p>
+
+                <p>When you start a memory with photos, Remin looks for related photos among the library items you allow, using nearby dates and recorded locations on your device. Suggested photos are added only when you choose them. Originals are not modified.</p>
+                <p>Photo draft identifiers, exclusions and playback mood choices are saved only on this device for resuming your draft. Remin can synthesize short accompaniment locally without sending photos or audio to a music service.</p>
+
                 <h2 id="network">Network Use</h2>
                 <p>Remin has no server of its own and does not upload your photos, videos, voice recordings or photo analysis results to the developer. Photo analysis runs on your device.</p>
                 <p><strong>Apple Maps.</strong> Map display, place search and converting coordinates into place names use Apple services. Search text, coordinates or the relevant map area may be sent to Apple to provide these results, including place names for photo and bookmark locations.</p>
+                <p>Trip plans keep planned places, their order, your notes, days, times and packing list on your device. When you explicitly connect a plan to a trip, Remin keeps a separate local copy of its places and notes. Later draft edits do not change that copy. It uses the same Apple Maps search and display services described above. Preparation questions are generated on device. Exported video maps are rendered on device using bundled public-domain land data and photo coordinates, without recording Apple Maps imagery. Remin does not upload your photos or videos. Plans and preparation questions are passed to the system share sheet only when you choose to share them.</p>
+                <p><strong>Itinerary import (optional).</strong> Text in itinerary images you choose, or text you paste, is read on your device. Images are not saved or sent. When you tap “Find places”, only the place names you confirmed are used for the Apple place search described above; days, times and notes stay in the plan on your device. “Directions in Apple Maps” on a place opens the Apple Maps app with that place’s name and location (and the previous place, if you choose it).</p>
+                <p><strong>Trip story links (optional).</strong> When you choose to share a map story, Remin builds a link containing only the places you pick (names and locations rounded to about 100 m) and, if you turn them on, your notes and trip dates. Photos, capture times and device information are never included. The story sits after the “#” in the link, which browsers do not send to the server, and it is not stored by Remin or on any server. The link opens a page on this support site (hosted on GitHub Pages) that decodes the story inside the viewer’s browser; the host can see that the page was visited (such as IP address and time) but not the story. Anyone who has the link can read its content. A received story opened in Remin is shown with Apple Maps as described above, and “Plan this trip” saves a copy as your own plan on your device.</p>
                 <p><strong>Place shortcuts (optional).</strong> If you register an HTTPS web page or image address, your iPhone loads it to read a code for your Watch. Pages may redirect or load resources and scripts from other hosts. Those operators can receive your IP address, request time and information in the URL you registered. Remin does not attach your photo library, location or analysis results to these requests. The Watch receives the resulting code from the iPhone through WatchConnectivity; it does not fetch the web page itself.</p>
                 <p>The QR Library scans only photos you select, on device. Original photos remain unchanged. Photo references and reference previews are kept on iPhone and are not sent to Watch. PhotoKit may download an iCloud photo from Apple. New codes have Watch storage, place suggestions, and arrival notifications turned off by default, and can be saved and opened without location access. Web code refreshes are checked when you open the QR Library.</p>
+                <p><strong>Travel time (optional).</strong> When you tap “Travel time” between two places in a trip plan, the locations of those two places are sent to Apple Maps to estimate the route. Nothing is sent unless you tap it.</p>
+                <p><strong>Remin Pro subscription (optional).</strong> Purchases, restores and renewals are handled by the Apple App Store. Remin does not receive payment information; subscription status is checked on device with StoreKit. Subscribing never sends your photos or analysis results to a server.</p>
                 <p>Separately, if you use iCloud Photo Library, photos may be downloaded to your device over network connections managed by iOS itself (Apple services).</p>
 
                 <h2>Tracking</h2>

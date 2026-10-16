@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 이야기 내용은 URL fragment(#)에만 있고 이 페이지가 브라우저 안에서 푼다.
+         fragment 는 HTTP 요청과 Referer 에 실리지 않으므로 사이트 호스트는 내용을 받지 않는다.
+         외부 글꼴·지도 타일·분석 스크립트를 넣지 않는다 (열람자 정보가 제3자로 가지 않게). -->
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex">
+    <title>Remin Trip Story</title>
+    <meta name="description" content="A trip story shared from Remin: places on a map, ready to plan.">
+    <link rel="icon" type="image/png" href="../app-icon.png">
+    <link rel="stylesheet" href="../tokens.css">
+    <style>
+        /* 앱에 대응 토큰이 없는 페이지 배경·글자·선 색만 --site-* 로 둔다 (앱은 시스템 색을 씀). */
+        :root {
+            --site-bg: #fffaf6;
+            --site-surface: #ffffff;
+            --site-text: #2a2321;
+            --site-muted: #6f6460;
+            --site-line: rgba(255, 122, 89, 0.18);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --site-bg: #1c1816;
+                --site-surface: #26201d;
+                --site-text: #f5eeea;
+                --site-muted: #b8aca6;
+                --site-line: rgba(255, 154, 118, 0.22);
+            }
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--site-bg);
+            color: var(--site-text);
+            font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+            font-size: var(--fs-body);
+            line-height: 1.5;
+        }
+        main { max-width: 560px; margin: 0 auto; padding: var(--s-xl) var(--s-lg) var(--s-xxxl); }
+        .brand { color: var(--c-primary); font-weight: 800; font-size: var(--fs-headline); text-decoration: none; }
+        h1 { font-size: var(--fs-title-2); margin: var(--s-lg) 0 var(--s-xs); line-height: 1.25; overflow-wrap: anywhere; }
+        .muted { color: var(--site-muted); font-size: var(--fs-caption); }
+        .map {
+            margin: var(--s-lg) 0;
+            background: var(--site-surface);
+            border-radius: var(--r-xl);
+            box-shadow: var(--sh-card);
+            overflow: hidden;
+        }
+        .map svg { display: block; width: 100%; height: auto; }
+        ol { list-style: none; padding: 0; margin: var(--s-lg) 0; display: grid; gap: var(--s-md); }
+        li { display: grid; grid-template-columns: var(--s-xxl) 1fr; gap: var(--s-md); align-items: start; }
+        .num {
+            width: var(--s-xxl); height: var(--s-xxl); border-radius: 50%;
+            background: var(--c-primary); color: #fff;
+            display: grid; place-items: center; font-size: var(--fs-label); font-weight: 700;
+        }
+        .name { font-weight: 600; overflow-wrap: anywhere; }
+        .note { color: var(--site-muted); font-size: var(--fs-callout); white-space: pre-wrap; overflow-wrap: anywhere; }
+        .maplink { font-size: var(--fs-caption); color: var(--c-primary); }
+        .actions { display: grid; gap: var(--s-sm); margin: var(--s-xl) 0 var(--s-lg); }
+        .button {
+            display: block; text-align: center; text-decoration: none; font-weight: 700;
+            padding: var(--s-md) var(--s-lg); border-radius: var(--r-md);
+        }
+        .primary { background: var(--c-gradient); color: #fff; }
+        .secondary { background: var(--site-surface); color: var(--c-primary); box-shadow: var(--sh-subtle); }
+        .error { padding: var(--s-xl) 0; }
+    </style>
+</head>
+<body>
+<main>
+    <a class="brand" href="../">Remin</a>
+    <div id="story" hidden>
+        <h1 id="title"></h1>
+        <div class="muted" id="days"></div>
+        <div class="map" aria-hidden="true"><svg id="route" viewBox="0 0 320 200"></svg></div>
+        <ol id="places"></ol>
+        <div class="actions">
+            <a class="button primary" id="open-app" href="../">Plan this trip in Remin</a>
+            <a class="button secondary" id="get-app" href="https://apps.apple.com/app/id6755936363">Get Remin on the App Store</a>
+        </div>
+        <p class="muted" id="privacy"></p>
+    </div>
+    <div class="error" id="error" hidden>
+        <h1 id="error-title"></h1>
+        <p class="muted" id="error-body"></p>
+    </div>
+</main>
+<script>
+(() => {
+    const strings = {
+        en: {
+            untitled: "Trip story", openApp: "Plan this trip in Remin", getApp: "Get Remin on the App Store",
+            map: "Open in Maps",
+            privacy: "This page reads the story inside the link on your device only. It contains no photos — just the places and words the sender chose.",
+            errorTitle: "This link can't be read", errorBody: "Ask the sender to share the story again from Remin."
+        },
+        ko: {
+            untitled: "여행 이야기", openApp: "Remin에서 이 여행 계획하기", getApp: "App Store에서 Remin 받기",
+            map: "지도에서 보기",
+            privacy: "이 페이지는 링크 안의 이야기를 이 기기에서만 읽어요. 사진은 들어 있지 않고, 보낸 사람이 고른 장소와 글만 담겨 있어요.",
+            errorTitle: "이 링크를 읽을 수 없어요", errorBody: "보낸 분께 Remin에서 다시 공유해 달라고 해 주세요."
+        },
+        ja: {
+            untitled: "旅の物語", openApp: "Remin でこの旅を計画する", getApp: "App Store で Remin を入手",
+            map: "マップで見る",
+            privacy: "このページはリンク内の物語をこの端末の中だけで読み取ります。写真は含まれず、送った人が選んだ場所と文章だけが入っています。",
+            errorTitle: "このリンクを読み取れません", errorBody: "送った人に Remin からもう一度共有してもらってください。"
+        }
+    };
+    const lang = (navigator.language || "en").slice(0, 2);
+    const t = strings[lang] || strings.en;
+    document.documentElement.lang = strings[lang] ? lang : "en";
+    const $ = (id) => document.getElementById(id);
+
+    function fail() {
+        $("error-title").textContent = t.errorTitle;
+        $("error-body").textContent = t.errorBody;
+        $("error").hidden = false;
+    }
+
+    async function decode(token) {
+        if (!token.startsWith("1.") || token.length > 6000) throw new Error("version");
+        let base64 = token.slice(2).replace(/-/g, "+").replace(/_/g, "/");
+        base64 += "=".repeat((4 - base64.length % 4) % 4);
+        const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+        const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+        const story = JSON.parse(await new Response(stream).text());
+        const places = (Array.isArray(story.p) ? story.p : []).filter((p) =>
+            typeof p.n === "string" && p.n.trim() && Number.isFinite(p.a) && Number.isFinite(p.o) &&
+            Math.abs(p.a) <= 90 && Math.abs(p.o) <= 180).slice(0, 40);
+        if (!places.length) throw new Error("empty");
+        return { title: typeof story.t === "string" ? story.t.slice(0, 120) : "", places,
+                 start: story.s, end: story.e };
+    }
+
+    // Same projection as the app's TripRouteGlyph: equirectangular, antimeridian unwrapped.
+    function project(places, width, height, inset) {
+        const lons = places.map((p) => p.o);
+        const wraps = Math.max(...lons) - Math.min(...lons) > 180;
+        const meanLat = places.reduce((sum, p) => sum + p.a, 0) / places.length;
+        const xScale = Math.max(Math.cos(meanLat * Math.PI / 180), 0.01);
+        const raw = places.map((p) => [((wraps && p.o < 0) ? p.o + 360 : p.o) * xScale, -p.a]);
+        const xs = raw.map((r) => r[0]), ys = raw.map((r) => r[1]);
+        const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+        const spanX = maxX - minX, spanY = maxY - minY;
+        const w = width - inset * 2, h = height - inset * 2;
+        const scale = spanX > 0 && spanY > 0 ? Math.min(w / spanX, h / spanY) : spanX > 0 ? w / spanX : spanY > 0 ? h / spanY : 0;
+        return raw.map(([x, y]) => [width / 2 + (x - (minX + maxX) / 2) * scale, height / 2 + (y - (minY + maxY) / 2) * scale]);
+    }
+
+    function drawRoute(places) {
+        const svg = $("route"), ns = "http://www.w3.org/2000/svg";
+        // CSS variables only resolve through style, not SVG presentation attributes.
+        const add = (name, attrs) => {
+            const el = document.createElementNS(ns, name);
+            for (const k in attrs) {
+                if (String(attrs[k]).startsWith("var(")) el.style.setProperty(k, attrs[k]); else el.setAttribute(k, attrs[k]);
+            }
+            svg.appendChild(el);
+        };
+        for (let i = 1; i < 4; i++) {
+            add("line", { x1: 80 * i, y1: 0, x2: 80 * i, y2: 200, stroke: "var(--site-line)", "stroke-width": 1 });
+            add("line", { x1: 0, y1: 50 * i, x2: 320, y2: 50 * i, stroke: "var(--site-line)", "stroke-width": 1 });
+        }
+        const points = project(places, 320, 200, 28);
+        if (points.length > 1) {
+            add("polyline", { points: points.map((p) => p.join(",")).join(" "), fill: "none",
+                              stroke: "var(--c-primary)", "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round" });
+        }
+        points.forEach(([x, y]) => add("circle", { cx: x, cy: y, r: 6, fill: "var(--c-primary)", stroke: "#fff", "stroke-width": 2 }));
+    }
+
+    function formatDays(start, end) {
+        const parse = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || "") ? new Date(d + "T12:00:00") : null;
+        const a = parse(start), b = parse(end) || a;
+        if (!a) return "";
+        const f = new Intl.DateTimeFormat(document.documentElement.lang, { year: "numeric", month: "short", day: "numeric" });
+        return a.getTime() === b.getTime() ? f.format(a) : f.formatRange(a, b);
+    }
+
+    async function render() {
+        const token = decodeURIComponent(location.hash.slice(1));
+        let story;
+        try { story = await decode(token); } catch { fail(); return; }
+        document.title = (story.title || t.untitled) + " · Remin";
+        $("title").textContent = story.title || t.untitled;
+        $("days").textContent = formatDays(story.start, story.end);
+        drawRoute(story.places);
+        const list = $("places");
+        story.places.forEach((p, i) => {
+            const li = document.createElement("li");
+            const num = document.createElement("span"); num.className = "num"; num.textContent = String(i + 1);
+            const body = document.createElement("div");
+            const name = document.createElement("div"); name.className = "name"; name.textContent = p.n.slice(0, 120);
+            body.appendChild(name);
+            if (typeof p.m === "string" && p.m.trim()) {
+                const note = document.createElement("div"); note.className = "note"; note.textContent = p.m.slice(0, 280);
+                body.appendChild(note);
+            }
+            const link = document.createElement("a"); link.className = "maplink"; link.textContent = t.map; link.rel = "noopener noreferrer";
+            link.href = "https://maps.apple.com/?ll=" + p.a + "," + p.o + "&q=" + encodeURIComponent(p.n);
+            body.appendChild(link);
+            li.append(num, body);
+            list.appendChild(li);
+        });
+        $("open-app").textContent = t.openApp;
+        $("open-app").href = "remin://story#" + token;
+        $("get-app").textContent = t.getApp;
+        $("privacy").textContent = t.privacy;
+        $("story").hidden = false;
+    }
+
+    render();
+    window.addEventListener("hashchange", () => location.reload());
+})();
+</script>
+</body>
+</html>
