@@ -58,14 +58,14 @@
         <div class="container">
             <div class="page-card">
                 <h1>Privacy Policy</h1>
-                <p>Last updated: 2026-12-01</p>
+                <p>Last updated: 2026-12-13</p>
 
                 <h2>Summary</h2>
                 <ul>
                     <li>Remin requests access to your device's Photos to analyse your photos and videos.</li>
                     <li>All analysis — clustering, quality scoring, search indexing and AI-written travel stories — runs on your device. Your photos and videos are never uploaded to us.</li>
                     <li>Remin contains no advertising or tracking SDKs and sells no data to third parties.</li>
-                    <li>Apple Maps features and optional place shortcuts use the network as described under <a href="#network">Network Use</a>.</li>
+                    <li>Apple Maps, optional place shortcuts and optional satellite imagery for trip videos use the network as described under <a href="#network">Network Use</a>.</li>
                 </ul>
 
                 <h2>Information We Access</h2>
@@ -95,6 +95,7 @@
                 <h2 id="network">Network Use</h2>
                 <p>Remin has no server of its own and does not upload your photos, videos, voice recordings or photo analysis results to the developer. Photo analysis runs on your device.</p>
                 <p><strong>Apple Maps.</strong> Map display, place search and converting coordinates into place names use Apple services. Search text, coordinates or the relevant map area may be sent to Apple to provide these results, including place names for photo and bookmark locations.</p>
+                <p><strong>Satellite imagery for trip videos (optional).</strong> When you turn on “Find satellite images near my travel dates” and generate a video, Remin sends Element 84’s Earth Search a 0.1° by 0.1° grid cell containing each stop and a range of dates around your visit. Remin requests portions of Sentinel-2 images and cloud classification data from Amazon Web Services (AWS). Both providers can see your IP address. The area, dates and file ranges requested may reveal where and when you travelled. These requests do not include your photos, videos, exact GPS coordinates or capture times. This option is off by default and is saved for resuming or regenerating that video.</p>
                 <p>Trip plans keep planned places, their order, your notes, days, times and packing list on your device. When you explicitly connect a plan to a trip, Remin keeps a separate local copy of its places and notes. Later draft edits do not change that copy. It uses the same Apple Maps search and display services described above. Preparation questions are generated on device. Trip videos can show place names over photos or footage when the recorded location changes. Looking up a place name may send the coordinates to Apple. Plan preview videos use bundled land data. Remin does not upload your photos or videos. Plans and preparation questions are passed to the system share sheet only when you choose to share them.</p>
                 <p><strong>Itinerary import (optional).</strong> Text in itinerary images you choose, or text you paste, is read on your device. Images are not saved or sent. When you tap “Find places”, only the place names you confirmed are used for the Apple place search described above; days, times and notes stay in the plan on your device. “Directions in Apple Maps” on a place opens the Apple Maps app with that place’s name and location (and the previous place, if you choose it).</p>
                 <p><strong>Trip story links (optional).</strong> When you choose to share a map story, Remin builds a link containing only the places you pick (names and locations rounded to about 100 m) and, if you turn them on, your notes and trip dates. Photos, capture times and device information are never included. The story sits after the “#” in the link, which browsers do not send to the server, and it is not stored by Remin or on any server. The link opens a page on this support site (hosted on GitHub Pages) that decodes the story inside the viewer’s browser; the host can see that the page was visited (such as IP address and time) but not the story. Anyone who has the link can read its content. A received story opened in Remin is shown with Apple Maps as described above, and “Plan this trip” saves a copy as your own plan on your device.</p>
